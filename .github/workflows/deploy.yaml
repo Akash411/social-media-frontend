@@ -3,7 +3,10 @@ name: CI/CD
 on:
   push:
     branches:
-      - master
+      - "*" # Run on pushes to all branches
+  pull_request: # Run on pull requests to all branches
+    branches:
+      - "*" # Run on PRs targeting any branch
 
 jobs:
   lint-js:
