@@ -3,7 +3,10 @@ name: CI/CD
 on:
   push:
     branches:
-      - main
+      - "*" # Run on pushes to all branches
+  pull_request: # Run on pull requests to all branches
+    branches:
+      - "*" # Run on PRs targeting any branch
 
 jobs:
   lint-js:
@@ -11,15 +14,15 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '20'
-      
+          node-version: "20"
+
       - name: Install dependencies
         run: npm install
-      
+
       - name: JS Linting with ESLint
         run: npx eslint . --ext .ts,.tsx
 
@@ -32,7 +35,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '20'
+          node-version: "20"
 
       - name: Install stylelint
         run: npm install stylelint stylelint-config-standard --save-dev
@@ -40,21 +43,20 @@ jobs:
       - name: Run Stylelint
         run: npx stylelint "**/*.{css,scss}" --config ./stylelint.config.js
 
-
   test:
     runs-on: windows-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '20'
-      
+          node-version: "20"
+
       - name: Install dependencies
         run: npm install
-      
+
       - name: Run Unit and integration tests with Jest
         run: npm test
 
@@ -63,18 +65,18 @@ jobs:
 
   build:
     runs-on: windows-latest
-    needs: [lint-js, lint-css, test] 
+    needs: [lint-js, lint-css, test]
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '20'
-      
+          node-version: "20"
+
       - name: Install dependencies
         run: npm install
-      
+
       - name: Run Build
-        run: npm run build 
+        run: npm run build
