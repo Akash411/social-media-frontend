@@ -1,0 +1,10 @@
+
+.site-layout{
+    margin-left: 200px;
+}
+
+@media screen and (width<= 768px) {
+    .site-layout{
+        margin-left: 0;
+    }
+  }

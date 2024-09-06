@@ -1,0 +1,80 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  lint-js:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      
+      - name: Install dependencies
+        run: npm install
+      
+      - name: JS Linting with ESLint
+        run: npx eslint . --ext .ts,.tsx
+
+  lint-css:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install stylelint
+        run: npm install stylelint stylelint-config-standard --save-dev
+
+      - name: Run Stylelint
+        run: npx stylelint "**/*.{css,scss}" --config ./stylelint.config.js
+
+
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      
+      - name: Install dependencies
+        run: npm install
+      
+      - name: Run Unit and integration tests with Jest
+        run: npm test
+
+      - name: Run E2E tests with Cypress
+        run: npx cypress run
+
+  build:
+    runs-on: windows-latest
+    needs: [lint-js, lint-css, test] 
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+      
+      - name: Install dependencies
+        run: npm install
+      
+      - name: Run Build
+        run: npm run build 

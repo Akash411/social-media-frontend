@@ -1,0 +1,20 @@
+ .footer {
+    background-color: #f0f2f5;
+    padding: 4px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+  
+  .footer-item {
+    text-align: center;
+    font-size: 24px;
+    padding: 5px 0;
+  }
+
+  @media screen and (width <= 768px) {
+    .footer {
+      display: block; /* Show footer on mobile screens */
+    }
+  }
