@@ -1,43 +1,55 @@
 // Navbar.tsx
-import React from "react";
+import React, { useEffect } from "react";
 import { useGlobalContext } from "../Context.tsx";
 import FNav from "./FooterNav.tsx";
 import HNav from "./NavBar.tsx";
 import SiderNav from "./SiderNav.tsx";
 import { useMediaQuery } from "react-responsive";
 import PostCard from "./PostCard.tsx";
-import { Layout, theme } from "antd";
+import { Layout, message, theme } from "antd";
 import { PostCardProps } from "./PostCard";
 const { Header, Content } = Layout;
 
 const MyBookmark: React.FC = () => {
-  const { obj, userImg } = useGlobalContext();
-  // const revObj = obj.slice().reverse();
+  const { obj, userImg, stateUpdate } = useGlobalContext();
   const isMobile = useMediaQuery({ maxWidth: 768 });
   const {
     token: { colorBgContainer },
   } = theme.useToken();
-  function fun(iit: PostCardProps) {
-    if (iit.bookmarked) {
-      return (
-        <div key={iit.cardId} style={{ maxWidth: 300, marginBottom: 10 }}>
-          <PostCard
-            imgAvatar={userImg}
-            date={iit.date}
-            time={iit.time}
-            user={iit.user}
-            desc={iit.desc}
-            img={iit.img}
-            cardId={iit.cardId}
-            name={iit.name}
-            bookmarked={iit.bookmarked}
-            liked={iit.liked}
-            comment={iit.comment}
-          />
-        </div>
+  const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
+
+  const myBookmarkedPosts = async () => {
+    const loadingMessage = message.loading("Processing...", 0);
+    try {
+      const response = await fetch(
+        `http://localhost:8001/api/users/myBookmarkedPosts?userId=${userId}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `${token}`,
+          },
+        }
       );
+
+      if (response.ok) {
+        const data = await response.json();
+        stateUpdate(data.reverse());
+        message.success("Bookmarked Posts fetch successfully");
+      } else {
+        message.error("fetch posts failed");
+      }
+    } catch (error) {
+      console.error("Error during fetching:", error);
+    } finally {
+      loadingMessage();
     }
-  }
+  };
+
+  useEffect(() => {
+    myBookmarkedPosts();
+  }, []);
 
   return (
     <>
@@ -58,7 +70,30 @@ const MyBookmark: React.FC = () => {
                 flexWrap: "wrap",
               }}
             >
-              {obj.map(fun)}
+              {obj.map((myPost) => {
+                if (myPost?.bookmarks?.includes(userId)) {
+                  return (
+                    <div
+                      key={myPost.PostId}
+                      style={{ maxWidth: 300, marginBottom: 10 }}
+                    >
+                      <PostCard
+                        imgAvatar={myPost.imgAvatar}
+                        date={myPost.date}
+                        time={myPost.time}
+                        desc={myPost.desc}
+                        imgUrl={myPost.imgUrl}
+                        postId={myPost.postId}
+                        name={myPost.name}
+                        bookmarks={myPost.bookmarks}
+                        likes={myPost.likes}
+                        comment={myPost.comment}
+                        userId={myPost.userId}
+                      />
+                    </div>
+                  );
+                }
+              })}
             </div>
           </Content>
         </Layout>
