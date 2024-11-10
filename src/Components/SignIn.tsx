@@ -1,31 +1,58 @@
-import React, { useState } from 'react';
-import { Card, Form, Input, Button, Row, Col, Typography, Divider } from 'antd';
-import { Link,useNavigate   } from 'react-router-dom';
+import React, { useState } from "react";
+import {
+  Card,
+  Form,
+  Input,
+  Button,
+  Row,
+  Col,
+  Typography,
+  Divider,
+  message,
+} from "antd";
+import { Link, useNavigate } from "react-router-dom";
 const { Text } = Typography;
 
 const SignIn: React.FC = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
   });
 
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
-  const handleLogin = () => {
-    const { email, password } = formData;
-    // Mock credentials
-    const mockEmail = 'a3328307@gmail.com';
-    const mockPassword = 'akash';
+  const handleLogin = async () => {
+    if (formData?.email?.length <= 0 || formData?.password?.length <= 0) {
+      setError("Both fields are required");
+      return;
+    }
 
-    if (email === mockEmail && password === mockPassword) {
-      // Redirect to '/home' route upon successful login
-      navigate('/home');
-    } else {
-      console.log('Invalid credentials');
-      setError('Invalid credentials');
-      // Clear the form fields after an unsuccessful login attempt
-      setFormData({ email: '', password: '' });
+    try {
+      const response = await fetch("http://localhost:8001/api/users/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        console.log("User login:", data);
+        if (data.token && data.userId) {
+          localStorage.setItem("token", data.token);
+          localStorage.setItem("userId", data?.userId);
+          message.success("login successfullly");
+          setError("");
+          navigate("/home");
+          setFormData({ email: "", password: "" });
+        }
+      } else {
+        message.error("login failed");
+      }
+    } catch (error) {
+      console.error("Error during login:", error);
     }
   };
 
@@ -36,20 +63,41 @@ const SignIn: React.FC = () => {
 
   return (
     <>
-      <div style={{ marginBottom: -100 }}>
-        <h2 style={{ textAlign: 'center' }} data-testid="cypress-login-mock">mock data (only valid data for login)</h2>
-        <h3 style={{ textAlign: 'center' }} data-testid="cypress-login-mock-email">email: a3328307@gmail.com</h3>
-        <h3 style={{ textAlign: 'center' }} data-testid="cypress-login-mock-pass">password: akash</h3>
-      </div>
-      <Row justify="center" align="middle" style={{ minHeight: '100vh' }}>
-        <Card title="Social Media" style={{ width: 300 }} data-testid="cypres-form-title">
-        {error && <Text type="danger">{error}</Text>} {/* Display error if present */}
+      <Row justify="center" align="middle" style={{ minHeight: "100vh" }}>
+        <Card
+          title="Social Media"
+          style={{ width: 300 }}
+          data-testid="cypres-form-title"
+        >
+          {error && <Text type="danger">{error}</Text>}{" "}
+          {/* Display error if present */}
           <Form onFinish={handleLogin}>
-            <Form.Item label="Email" htmlFor="email" data-testid="cypres-form-email-label">
-              <Input type="email" name="email" value={formData.email} onChange={handleChange} data-testid="email-input"/>
+            <Form.Item
+              label="Email"
+              htmlFor="email"
+              data-testid="cypres-form-email-label"
+              required
+            >
+              <Input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                data-testid="email-input"
+              />
             </Form.Item>
-            <Form.Item label="Password" htmlFor="password" data-testid="cypres-form-pass-label">
-              <Input.Password name="password" value={formData.password} onChange={handleChange} data-testid="password-input" />
+            <Form.Item
+              label="Password"
+              htmlFor="password"
+              data-testid="cypres-form-pass-label"
+              required
+            >
+              <Input.Password
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                data-testid="password-input"
+              />
             </Form.Item>
             <Form.Item>
               <Button type="primary" htmlType="submit" block>
@@ -58,7 +106,14 @@ const SignIn: React.FC = () => {
             </Form.Item>
           </Form>
           <Divider />
-          <Row justify="center" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <Row
+            justify="center"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+            }}
+          >
             <Col className="gutter-row">
               <Text type="secondary">You don't have an account?</Text>
             </Col>

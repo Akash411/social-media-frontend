@@ -1,38 +1,40 @@
-import Home from './Components/Home'
-import {FloatButton} from 'antd'
-import MyLikes from './Components/MyLikes'
-import MyBookmark from './Components/MyBookmarks'
-import { Route, Routes } from 'react-router-dom'
-import SignIn from './Components/SignIn'
-import LogOut from './Components/LogOut'
-import SignUpCard from './Components/SignUp'
-import Messages from './Components/Messages'
-import CreatePost from './Components/CreatePost'
-import MyProfile from './Components/MyProfile'
-import MyPostTable from './Components/MyPostTable';
-import MyPost from './Components/MyPost'
-
+import Home from "./Components/Home";
+import { FloatButton } from "antd";
+import MyLikes from "./Components/MyLikes";
+import MyBookmark from "./Components/MyBookmarks";
+import { Route, Routes } from "react-router-dom";
+import SignIn from "./Components/SignIn";
+import LogOut from "./Components/LogOut";
+import SignUpCard from "./Components/SignUp";
+import Messages from "./Components/Messages";
+import CreatePost from "./Components/CreatePost";
+import MyProfile from "./Components/MyProfile";
+import MyPostTable from "./Components/MyPostTable";
+import MyPost from "./Components/MyPost";
 
 function App() {
-
   return (
     <>
-    <Routes>
+      <Routes>
         <Route path="/" element={<SignIn />} />
         <Route path="/signup" element={<SignUpCard />} />
         <Route path="/home" element={<Home />} />
-        <Route path="/mylikes" element={<MyLikes />} />
-        <Route path="/mybookmark" element={<MyBookmark />} />
-        <Route path="/messages" element={<Messages />} />
         <Route path="/create" element={<CreatePost />} />
-        <Route path="/myProfile" element={<MyProfile />} />
         <Route path="/logout" element={<LogOut />} />
+
+        {/* 
+        
+        <Route path="/messages" element={<Messages />} />
+       
         <Route path="/table" element={<MyPostTable />} />
-        <Route path='/mypost' element={<MyPost/>}/>
+        <Route path='/mypost' element={<MyPost/>}/> */}
+        <Route path="/mybookmark" element={<MyBookmark />} />
+        <Route path="/mylikes" element={<MyLikes />} />
+        <Route path="/myProfile" element={<MyProfile />} />
       </Routes>
-    <FloatButton.BackTop/>
+      <FloatButton.BackTop />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

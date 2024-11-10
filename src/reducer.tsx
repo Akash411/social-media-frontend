@@ -1,62 +1,40 @@
-import { Reducer } from 'react';
+import { Reducer } from "react";
+import { PostCardProps } from "./Components/PostCard";
 
 interface User {
   name: string;
   age: number;
 }
-
-interface AddCardsActionPayload {
-  cardId: number;
-  date: string;
-  time: string;
-  name: string;
-  comment: AddCommentActionPayload[];
-  liked: boolean;
-  desc: string;
-  bookmarked: boolean;
-  user: boolean;
-  imgAvatar: string;
-  img: string;
-  children?: User[];
-}
-interface AddCommentActionPayload {
-  cardId: number;
-  comment_id: number;
-  commentData: string;
-  date_of_comment: string;
-  time_of_comment: string;
-  comment_by_user: string;
-}
 interface EditCardAcionPayload {
-  cardId: number;
+  postId: number;
   desc: string;
   date: string;
   time: string;
   name: string;
 }
 interface EditPostCommentData {
-  cardId: number;
+  postId: number;
   commentData: string;
   comment_id: number;
 }
 interface DeletePostComment {
-  cardId: number;
+  postId: number;
   comment_id: number;
 }
 
 export interface Action {
   type: string;
-  payload: 
-    | AddCardsActionPayload 
-    | AddCommentActionPayload 
+  payload:
+    | PostCardProps
+    | AddCommentActionPayload
     | number
     | EditCardAcionPayload
     | DeletePostComment
-    | EditPostCommentData
+    | EditPostCommentData;
 }
 
 export interface Post {
-  cardId: number;
+  postId: number;
   date: string;
   time: string;
   name: string;
@@ -74,115 +52,125 @@ export interface State {
   obj: Post[];
 }
 
-  let cardId: number;
-  let bookedData: number;
-  let addCardData: AddCardsActionPayload;
-  let commentData: AddCommentActionPayload;
-  let deleteComment: DeletePostComment;
-  let deletePostData: number;
-  let editPostData: EditCardAcionPayload;
-  let editPostCommentData : EditPostCommentData;
-
+let postId: number;
+let bookedData: number;
+let addCardData: PostCardProps;
+let postObject: AddCommentActionPayload;
+let deleteComment: DeletePostComment;
+let deletePostData: number;
+let editPostData: EditCardAcionPayload;
+let editPostCommentData: EditPostCommentData;
 
 const reducer: Reducer<State, Action> = (state, action) => {
   switch (action.type) {
-    
-    case 'LIKE':
-      cardId  = action.payload as number;
+    case "LIKE":
+      const { postId, likes } = action.payload as Record<string, any>;
       return {
         ...state,
         obj: state.obj.map((elm) => {
-          if (elm.cardId === cardId) {
-            return { ...elm, liked: !elm.liked };
+          if (elm.postId === postId) {
+            console.log(likes, "red");
+            return { ...elm, likes: likes };
           }
           return elm;
         }),
       };
-    case 'BOOK':
-      bookedData = action.payload as number;
+    case "BOOK":
+      const { bookmarks } = action.payload as Record<string, any>;
       return {
         ...state,
         obj: state.obj.map((elm) => {
-          if (elm.cardId === bookedData) {
-            return { ...elm, bookmarked: !elm.bookmarked };
+          if (elm.postId === action.payload?.postId) {
+            return { ...elm, bookmarks: bookmarks };
           }
           return elm;
         }),
       };
-    case 'ADD_CARDS':
-      addCardData = action.payload as AddCardsActionPayload;
+    case "ADD_CARDS":
+      addCardData = action.payload as PostCardProps;
       return {
         ...state,
-        obj: [addCardData, ...state.obj ],
+        obj: [addCardData, ...state.obj],
       };
-    case 'ADD_COMMENT':
-      commentData = action.payload as AddCommentActionPayload;
+    case "STATE_UPDATE":
+      const data = action.payload;
+      return {
+        obj: data,
+      };
+    case "ADD_COMMENT":
+      postObject = action.payload; // as AddCommentActionPayload;
       return {
         ...state,
         obj: state.obj.map((elm) => {
-          if (elm.cardId === commentData.cardId) {
-            return { ...elm, comment: [commentData, ...elm.comment ],};
+          console.log(elm.postId === postObject.postId, elm.comment);
+          if (elm.postId === postObject.postId) {
+            return { ...elm, comment: elm.comment };
           }
           return elm;
         }),
       };
 
-    case 'EDIT':
+    case "EDIT":
       editPostData = action.payload as EditCardAcionPayload;
-      return{
+      return {
         ...state,
         obj: state.obj.map((elm) => {
-          if (elm.cardId === editPostData.cardId) {
-            console.log("eidtPostData "+ editPostData.name);
-            
-            return { 
+          if (elm.postId === editPostData.postId) {
+            return {
               ...elm,
-              date:editPostData.date, 
-              time:editPostData.time, 
-              name:editPostData.name, 
-              desc: editPostData.desc
+              date: editPostData.date,
+              time: editPostData.time,
+              name: editPostData.name,
+              desc: editPostData.desc,
             };
           }
           return elm;
         }),
-      }
-      case "EDIT_COMMENT":
-        editPostCommentData = action.payload as EditPostCommentData;
-        return {
-          ...state,
-          obj: state.obj.map((elm)=>{
-            if(elm.cardId == editPostCommentData.cardId){
-              return {
-                ...elm,
-                comment: elm.comment.map((comObj)=>{
-                  if(comObj.comment_id == editPostCommentData.comment_id){
-                    console.log(comObj.comment_id);
-                    return {...comObj, commentData: editPostCommentData.commentData};
-                  }
-                  return comObj;
-                })
-              }
-            }
-            return elm;
-          })
-        };
-      case "DELETE_COMMENT":
-        deleteComment = action.payload as DeletePostComment;
+      };
+    case "EDIT_COMMENT":
+      editPostCommentData = action.payload as EditPostCommentData;
       return {
         ...state,
         obj: state.obj.map((elm) => {
-          if (elm.cardId === deleteComment.cardId) {
-            return { ...elm, comment: elm.comment.filter((elm)=> deleteComment.comment_id != elm.comment_id  )};
+          if (elm.postId == editPostCommentData.postId) {
+            return {
+              ...elm,
+              comment: elm.comment.map((comObj) => {
+                if (comObj.comment_id == editPostCommentData.comment_id) {
+                  return {
+                    ...comObj,
+                    commentData: editPostCommentData.commentData,
+                  };
+                }
+                return comObj;
+              }),
+            };
           }
           return elm;
         }),
       };
-    case 'DELETE_POST':
-      deletePostData = action.payload as number;
-    
+    case "DELETE_COMMENT":
+      deleteComment = action.payload as DeletePostComment;
       return {
         ...state,
-        obj: state.obj.filter((elm) => elm.cardId !== deletePostData),
+        obj: state.obj.map((elm) => {
+          if (elm.postId === deleteComment.postId) {
+            return {
+              ...elm,
+              comment: elm.comment.filter(
+                (elm) => deleteComment.comment_id != elm.comment_id
+              ),
+            };
+          }
+          return elm;
+        }),
+      };
+    case "DELETE_POST":
+      deletePostData = action.payload as number;
+
+      return {
+        ...state,
+        obj: state.obj.filter((elm) => elm.postId !== deletePostData),
       };
     default:
       return state;
