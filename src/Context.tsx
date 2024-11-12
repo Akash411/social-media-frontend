@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer } from "react";
-import reducer, { Action, State } from "./reducer";
+import reducer from "./reducer";
 import { userImg, InitialState } from "./constants";
 import { PostCardProps } from "./Components/PostCard";
 
@@ -24,10 +24,7 @@ const AppContext = createContext<AllFunction | null>(null);
 const initialState = InitialState;
 
 const AppProvider: React.FC<any> = ({ children }) => {
-  const [state, dispatch] = useReducer<React.Reducer<State, Action>>(
-    reducer,
-    initialState
-  );
+  const [state, dispatch] = useReducer(reducer, initialState);
 
   const handleLikeClick = (postId: string, likes: Record<string, any>[]) => {
     dispatch({
