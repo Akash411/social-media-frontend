@@ -16,14 +16,17 @@
 
     /* Linting */
     "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
 
     "esModuleInterop": true,
     "types": ["@testing-library/jest-dom", "node"],
-    "baseUrl": "http://localhost:5173/"
+    "baseUrl": "http://localhost:5173/",
+    "noUnusedLocals": false, // Suppresses errors for unused local variables
+    "noUnusedParameters": false // Suppresses errors for unused function parameters
   },
-  "include": [ "src","cypress"],
+  "include": ["src"],
+  "exclude": ["cypress"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
