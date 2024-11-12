@@ -5,13 +5,12 @@ import HNav from "./NavBar.tsx";
 import SiderNav from "./SiderNav.tsx";
 import { useMediaQuery } from "react-responsive";
 import PostCard from "./PostCard.tsx";
-import { Empty, Layout, message, theme } from "antd";
-import { PostCardProps } from "./PostCard";
+import { Layout, message, theme } from "antd";
 
 const { Header, Content } = Layout;
 
 const MyLikes: React.FC = () => {
-  const { obj, userImg, stateUpdate } = useGlobalContext();
+  const { obj, stateUpdate } = useGlobalContext();
   const isMobile = useMediaQuery({ maxWidth: 768 });
   const {
     token: { colorBgContainer },

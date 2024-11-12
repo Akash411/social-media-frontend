@@ -6,11 +6,11 @@ import { Route, Routes } from "react-router-dom";
 import SignIn from "./Components/SignIn";
 import LogOut from "./Components/LogOut";
 import SignUpCard from "./Components/SignUp";
-import Messages from "./Components/Messages";
+// import Messages from "./Components/Messages";
 import CreatePost from "./Components/CreatePost";
 import MyProfile from "./Components/MyProfile";
-import MyPostTable from "./Components/MyPostTable";
-import MyPost from "./Components/MyPost";
+// import MyPostTable from "./Components/MyPostTable";
+// import MyPost from "./Components/MyPost";
 
 function App() {
   return (

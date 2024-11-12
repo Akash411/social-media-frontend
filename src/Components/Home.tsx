@@ -3,18 +3,17 @@ import FNav from "./FooterNav";
 import HNav from "./NavBar";
 import SiderNav from "./SiderNav";
 import { useMediaQuery } from "react-responsive";
-import PostCard, { PostCardProps } from "./PostCard";
+import PostCard from "./PostCard";
 import { Empty, Layout, message, theme } from "antd";
 import "./Home.css";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { useEffect, useState } from "react";
-import { Post } from "../reducer";
 
 const { Header, Content } = Layout;
 
 const Home = () => {
-  const { obj, stateUpdate, userImg } = useGlobalContext();
-  const [items, setItems] = useState<Post[]>([]);
+  const { obj, stateUpdate } = useGlobalContext();
+  const [items, setItems] = useState<Record<string, any>[]>([]);
   const [tenpostCard, setTenpostCard] = useState<number>(10);
   const [reachedAtBottom, setReachedAtBottom] = useState(false);
   const [initialLoad, setInitialLoad] = useState(true);
@@ -86,7 +85,7 @@ const Home = () => {
   }, [obj]);
 
   const isMobile = useMediaQuery({ maxWidth: 768 });
-  const fun = (iit: PostCardProps) => {
+  const fun = (iit: Record<string, any>) => {
     return (
       <div key={iit.postId} data-testid="post-card">
         <PostCard

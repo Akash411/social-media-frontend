@@ -6,10 +6,8 @@ import {
   VideoCameraOutlined,
   LogoutOutlined,
   HomeOutlined,
-  MessageOutlined,
   HeartOutlined,
   BookOutlined,
-  UserSwitchOutlined,
 } from "@ant-design/icons";
 import { Layout, Menu, message, theme } from "antd";
 import type { MenuProps } from "antd";

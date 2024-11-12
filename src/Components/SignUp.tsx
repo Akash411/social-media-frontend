@@ -11,7 +11,7 @@ const SignUpCard: React.FC = () => {
     password: "",
   });
 
-  const handleSignUp = async (values: any) => {
+  const handleSignUp = async () => {
     if (
       formData.email == "" ||
       formData.fullName == "" ||

@@ -7,11 +7,10 @@ import SiderNav from "./SiderNav.tsx";
 import { useMediaQuery } from "react-responsive";
 import PostCard from "./PostCard.tsx";
 import { Layout, message, theme } from "antd";
-import { PostCardProps } from "./PostCard";
 const { Header, Content } = Layout;
 
 const MyBookmark: React.FC = () => {
-  const { obj, userImg, stateUpdate } = useGlobalContext();
+  const { obj, stateUpdate } = useGlobalContext();
   const isMobile = useMediaQuery({ maxWidth: 768 });
   const {
     token: { colorBgContainer },
