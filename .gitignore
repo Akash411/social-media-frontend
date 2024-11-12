@@ -26,3 +26,4 @@ coverage
 
 src/Components/AlgoTable.tsx
 src/__jestTests__
+src/Components/AlgoTablePosts.tsx
