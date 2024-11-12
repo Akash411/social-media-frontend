@@ -30,11 +30,13 @@ import InfiniteScroll from "react-infinite-scroll-component";
 const { Meta } = Card;
 
 export interface commentItemObj {
-  // cardId: number;
-  userId: number;
+  commentId: string;
+  userId: string;
   userComment: string;
-  // date_of_comment: string;
-  // time_of_comment: string;
+  commentorName: string;
+  imgAvatar?: string;
+  date_of_comment: string;
+  time_of_comment: string;
 }
 
 export type PostCardProps = {
@@ -163,7 +165,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
     }
   };
 
-  const updateComment = async (value, item) => {
+  const updateComment = async (value: any, item: any) => {
     const loadingMessage = message.loading("Processing...", 0);
     try {
       const response = await fetch(
@@ -402,7 +404,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
                   renderItem={(item) => (
                     <List.Item
                       actions={[
-                        (props.userId === userId || item.userId === userId) && (
+                        (props.userId === userId || item.userId == userId) && (
                           <a
                             key="list-loadmore-more"
                             onClick={() => handleCommentDelete(item)}
@@ -416,7 +418,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
                     >
                       {/* <Skeleton avatar title={false} loading={item.loading} active> */}
                       <List.Item.Meta
-                        avatar={<Avatar src={item.imgUrl} />}
+                        avatar={<Avatar src={item.imgAvatar} />}
                         title={item.commentorName}
                         description={
                           <Tooltip title={item.userComment} placement="topLeft">

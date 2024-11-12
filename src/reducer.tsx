@@ -1,85 +1,21 @@
-import { Reducer } from "react";
-import { PostCardProps } from "./Components/PostCard";
-
-interface User {
-  name: string;
-  age: number;
-}
-interface EditCardAcionPayload {
-  postId: number;
-  desc: string;
-  date: string;
-  time: string;
-  name: string;
-}
-interface EditPostCommentData {
-  postId: number;
-  commentData: string;
-  comment_id: number;
-}
-interface DeletePostComment {
-  postId: number;
-  comment_id: number;
-}
-
-export interface Action {
-  type: string;
-  payload:
-    | PostCardProps
-    | AddCommentActionPayload
-    | number
-    | EditCardAcionPayload
-    | DeletePostComment
-    | EditPostCommentData;
-}
-
-export interface Post {
-  postId: number;
-  date: string;
-  time: string;
-  name: string;
-  comment: AddCommentActionPayload[];
-  liked: boolean;
-  desc: string;
-  bookmarked: boolean;
-  user: boolean;
-  imgAvatar: string;
-  img: string;
-  children?: User[];
-}
-
-export interface State {
-  obj: Post[];
-}
-
-let postId: number;
-let bookedData: number;
-let addCardData: PostCardProps;
-let postObject: AddCommentActionPayload;
-let deleteComment: DeletePostComment;
-let deletePostData: number;
-let editPostData: EditCardAcionPayload;
-let editPostCommentData: EditPostCommentData;
-
-const reducer: Reducer<State, Action> = (state, action) => {
+const reducer = (state: any, action: any) => {
   switch (action.type) {
     case "LIKE":
-      const { postId, likes } = action.payload as Record<string, any>;
+      const { postId, likes } = action.payload;
       return {
         ...state,
-        obj: state.obj.map((elm) => {
+        obj: state.obj.map((elm: any) => {
           if (elm.postId === postId) {
-            console.log(likes, "red");
             return { ...elm, likes: likes };
           }
           return elm;
         }),
       };
     case "BOOK":
-      const { bookmarks } = action.payload as Record<string, any>;
+      const { bookmarks } = action.payload;
       return {
         ...state,
-        obj: state.obj.map((elm) => {
+        obj: state.obj.map((elm: any) => {
           if (elm.postId === action.payload?.postId) {
             return { ...elm, bookmarks: bookmarks };
           }
@@ -87,7 +23,7 @@ const reducer: Reducer<State, Action> = (state, action) => {
         }),
       };
     case "ADD_CARDS":
-      addCardData = action.payload as PostCardProps;
+      const addCardData = action.payload;
       return {
         ...state,
         obj: [addCardData, ...state.obj],
@@ -98,11 +34,10 @@ const reducer: Reducer<State, Action> = (state, action) => {
         obj: data,
       };
     case "ADD_COMMENT":
-      postObject = action.payload; // as AddCommentActionPayload;
+      const postObject = action.payload;
       return {
         ...state,
-        obj: state.obj.map((elm) => {
-          console.log(elm.postId === postObject.postId, elm.comment);
+        obj: state.obj.map((elm: any) => {
           if (elm.postId === postObject.postId) {
             return { ...elm, comment: elm.comment };
           }
@@ -111,10 +46,10 @@ const reducer: Reducer<State, Action> = (state, action) => {
       };
 
     case "EDIT":
-      editPostData = action.payload as EditCardAcionPayload;
+      const editPostData = action.payload;
       return {
         ...state,
-        obj: state.obj.map((elm) => {
+        obj: state.obj.map((elm: any) => {
           if (elm.postId === editPostData.postId) {
             return {
               ...elm,
@@ -128,14 +63,14 @@ const reducer: Reducer<State, Action> = (state, action) => {
         }),
       };
     case "EDIT_COMMENT":
-      editPostCommentData = action.payload as EditPostCommentData;
+      const editPostCommentData = action.payload;
       return {
         ...state,
-        obj: state.obj.map((elm) => {
+        obj: state.obj.map((elm: any) => {
           if (elm.postId == editPostCommentData.postId) {
             return {
               ...elm,
-              comment: elm.comment.map((comObj) => {
+              comment: elm.comment.map((comObj: any) => {
                 if (comObj.comment_id == editPostCommentData.comment_id) {
                   return {
                     ...comObj,
@@ -150,15 +85,15 @@ const reducer: Reducer<State, Action> = (state, action) => {
         }),
       };
     case "DELETE_COMMENT":
-      deleteComment = action.payload as DeletePostComment;
+      const deleteComment = action.payload;
       return {
         ...state,
-        obj: state.obj.map((elm) => {
+        obj: state.obj.map((elm: any) => {
           if (elm.postId === deleteComment.postId) {
             return {
               ...elm,
               comment: elm.comment.filter(
-                (elm) => deleteComment.comment_id != elm.comment_id
+                (elm: any) => deleteComment.comment_id != elm.comment_id
               ),
             };
           }
@@ -166,11 +101,10 @@ const reducer: Reducer<State, Action> = (state, action) => {
         }),
       };
     case "DELETE_POST":
-      deletePostData = action.payload as number;
-
+      const deletePostData = action.payload;
       return {
         ...state,
-        obj: state.obj.filter((elm) => elm.postId !== deletePostData),
+        obj: state.obj.filter((elm: any) => elm.postId !== deletePostData),
       };
     default:
       return state;
