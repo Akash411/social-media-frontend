@@ -22,7 +22,7 @@ const MyLikes: React.FC = () => {
     const loadingMessage = message.loading("Processing...", 0);
     try {
       const response = await fetch(
-        `http://localhost:8001/api/users/myLikedPosts?userId=${userId}`,
+        `${process.env.API_URL}/api/users/myLikedPosts?userId=${userId}`,
         {
           method: "GET",
           headers: {

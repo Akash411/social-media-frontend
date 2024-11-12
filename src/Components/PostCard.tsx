@@ -70,7 +70,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
     const loadingMessage = message.loading("Processing...", 0);
     try {
       const response = await fetch(
-        `http://localhost:8001/api/users/likePost?userId=${userId}`,
+        `${process.env.API_URL}/api/users/likePost?userId=${userId}`,
         {
           method: "PATCH",
           headers: {
@@ -103,7 +103,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
     const loadingMessage = message.loading("Processing...", 0);
     try {
       const response = await fetch(
-        `http://localhost:8001/api/users/bookmarkPost?userId=${userId}`,
+        `${process.env.API_URL}/api/users/bookmarkPost?userId=${userId}`,
         {
           method: "PATCH",
           headers: {
@@ -140,7 +140,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
     const loadingMessage = message.loading("Processing...", 0);
     try {
       const response = await fetch(
-        `http://localhost:8001/api/users/commentPost?userId=${userId}`,
+        `${process.env.API_URL}/api/users/commentPost?userId=${userId}`,
         {
           method: "POST",
           headers: {
@@ -169,7 +169,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
     const loadingMessage = message.loading("Processing...", 0);
     try {
       const response = await fetch(
-        `http://localhost:8001/api/users/updateComment?userId=${userId}`,
+        `${process.env.API_URL}/api/users/updateComment?userId=${userId}`,
         {
           method: "POST",
           headers: {
@@ -196,7 +196,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
     const loadingMessage = message.loading("Processing...", 0);
     try {
       const response = await fetch(
-        `http://localhost:8001/api/users/deletePostComment?userId=${userId}`,
+        `${process.env.API_URL}/api/users/deletePostComment?userId=${userId}`,
         {
           method: "DELETE",
           headers: {
@@ -223,7 +223,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
     const loadingMessage = message.loading("Processing...", 0);
     try {
       const response = await fetch(
-        `http://localhost:8001/api/users/deletePost?userId=${userId}`,
+        `${process.env.API_URL}/api/users/deletePost?userId=${userId}`,
         {
           method: "DELETE",
           headers: {

@@ -22,7 +22,7 @@ const MyBookmark: React.FC = () => {
     const loadingMessage = message.loading("Processing...", 0);
     try {
       const response = await fetch(
-        `http://localhost:8001/api/users/myBookmarkedPosts?userId=${userId}`,
+        `${process.env.API_URL}/api/users/myBookmarkedPosts?userId=${userId}`,
         {
           method: "GET",
           headers: {

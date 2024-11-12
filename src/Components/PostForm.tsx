@@ -29,7 +29,7 @@ const CustomForm: React.FC = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:8001/api/users/createPost?userId=${userId}`,
+        `${process.env.API_URL}/api/users/createPost?userId=${userId}`,
         {
           method: "POST",
           headers: {

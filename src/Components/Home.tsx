@@ -22,7 +22,7 @@ const Home = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await fetch(
-        "http://localhost:8001/api/users/fetchAllPosts",
+        `${process.env.API_URL}/api/users/fetchAllPosts`,
         {
           method: "GET",
           headers: {

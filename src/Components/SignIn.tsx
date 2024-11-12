@@ -29,7 +29,7 @@ const SignIn: React.FC = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:8001/api/users/login", {
+      const response = await fetch(`${process.env.API_URL}/api/users/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -37,7 +37,7 @@ const MyProfile: React.FC = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await fetch(
-        `http://localhost:8001/api/users/myAllPosts?userId=${userId}`,
+        `${process.env.API_URL}/api/users/myAllPosts?userId=${userId}`,
         {
           method: "GET",
           headers: {
