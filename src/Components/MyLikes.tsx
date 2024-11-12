@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useGlobalContext } from "../Context.tsx";
 import FNav from "./FooterNav.tsx";
 import HNav from "./NavBar.tsx";

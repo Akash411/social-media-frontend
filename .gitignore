@@ -23,3 +23,6 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+
+src/Components/AlgoTable.tsx
+src/__jestTests__

@@ -1,4 +1,3 @@
-import { State } from "./reducer";
 interface Link {
   [index: number]: string;
 }
