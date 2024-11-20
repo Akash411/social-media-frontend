@@ -9,6 +9,7 @@ import SignUpCard from "./Components/SignUp";
 // import Messages from "./Components/Messages";
 import CreatePost from "./Components/CreatePost";
 import MyProfile from "./Components/MyProfile";
+import NotFound from "./Components/NotFound";
 // import MyPostTable from "./Components/MyPostTable";
 // import MyPost from "./Components/MyPost";
 
@@ -16,9 +17,9 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<SignIn />} />
+        <Route path="/signin" element={<SignIn />} />
         <Route path="/signup" element={<SignUpCard />} />
-        <Route path="/home" element={<Home />} />
+        <Route path="/" element={<Home />} />
         <Route path="/create" element={<CreatePost />} />
         <Route path="/logout" element={<LogOut />} />
 
@@ -31,6 +32,8 @@ function App() {
         <Route path="/mybookmark" element={<MyBookmark />} />
         <Route path="/mylikes" element={<MyLikes />} />
         <Route path="/myProfile" element={<MyProfile />} />
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <FloatButton.BackTop />
     </>

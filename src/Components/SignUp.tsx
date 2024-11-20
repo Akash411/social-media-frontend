@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Card, Form, Input, Button, Row, Col, Typography, message } from "antd";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const { Text } = Typography;
 
@@ -10,6 +10,8 @@ const SignUpCard: React.FC = () => {
     email: "",
     password: "",
   });
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
   const handleSignUp = async () => {
     if (
@@ -18,6 +20,8 @@ const SignUpCard: React.FC = () => {
       formData.password == ""
     )
       return;
+
+    setLoading(true);
     try {
       const response = await fetch(
         `${process.env.API_URL}/api/users/register`,
@@ -32,14 +36,16 @@ const SignUpCard: React.FC = () => {
 
       if (response.ok) {
         const data = await response.json();
-        console.log(data);
         message.success(data?.message ?? "Registration successful");
+        navigate("/signin");
       } else {
-        console.error("Registration failed");
-        message.error("Registration failed");
+        const data = await response.json();
+        message.error(data?.message ?? "Registration failed");
       }
     } catch (error) {
       console.error("Error during registration:", error);
+    } finally {
+      setLoading(false);
     }
     setFormData({ fullName: "", email: "", password: "" });
   };
@@ -51,13 +57,6 @@ const SignUpCard: React.FC = () => {
 
   return (
     <>
-      <div style={{ marginBottom: -100 }}>
-        <h2 style={{ textAlign: "center" }}>
-          mock data(only registered data for Sign In)
-        </h2>
-        <h3 style={{ textAlign: "center" }}>emai: a3328307@gmail.com</h3>
-        <h3 style={{ textAlign: "center" }}>password: akash</h3>
-      </div>
       <Row
         justify="center"
         align="middle"
@@ -88,20 +87,18 @@ const SignUpCard: React.FC = () => {
                   onChange={handleChange}
                 />
               </Form.Item>
-              {/* <Link to="/home"> */}
               <Form.Item>
-                <Button type="primary" htmlType="submit">
+                <Button type="primary" htmlType="submit" loading={loading}>
                   Sign Up
                 </Button>
               </Form.Item>
-              {/* </Link> */}
             </Form>
             <Row justify="space-between" style={{ marginTop: "20px" }}>
               <Col>
                 <Text type="secondary">Already have an account?</Text>
               </Col>
               <Col>
-                <Link to="/">
+                <Link to="/signin">
                   <Button type="primary">Sign In</Button>
                 </Link>
               </Col>

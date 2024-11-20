@@ -46,7 +46,7 @@ const CustomForm: React.FC = () => {
         createUserPost(data);
         message.success("post created successfully");
         form.resetFields();
-        navigate("/home");
+        navigate("/");
       }
     } catch (error) {
       console.error("error in creating post:", error);

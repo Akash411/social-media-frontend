@@ -26,12 +26,12 @@ const SiderNav = (props: siderProps) => {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("userId");
-    message.success("Logout successfully");
+    message.success("Logged out successfully");
   };
 
   const items: MenuProps["items"] = [
     {
-      label: <Link to="/home">Home</Link>,
+      label: <Link to="/">Home</Link>,
       key: 1,
       icon: <HomeOutlined />,
     },

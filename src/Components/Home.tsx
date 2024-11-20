@@ -8,6 +8,7 @@ import { Empty, Layout, message, theme } from "antd";
 import "./Home.css";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const { Header, Content } = Layout;
 
@@ -17,10 +18,11 @@ const Home = () => {
   const [tenpostCard, setTenpostCard] = useState<number>(10);
   const [reachedAtBottom, setReachedAtBottom] = useState(false);
   const [initialLoad, setInitialLoad] = useState(true);
+  const token = localStorage.getItem("token");
+  const navigate = useNavigate();
 
   const fetchApi = async () => {
     try {
-      const token = localStorage.getItem("token");
       const response = await fetch(
         `${process.env.API_URL}/api/users/fetchAllPosts`,
         {
@@ -64,6 +66,7 @@ const Home = () => {
   };
 
   useEffect(() => {
+    if (!token) navigate("/signin");
     if (!initialLoad) {
       fetchApi();
       fetchData();

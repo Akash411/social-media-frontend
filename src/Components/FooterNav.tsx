@@ -20,7 +20,7 @@ const FooterNav: React.FC = () => {
         <footer className="footer">
           <Row justify="space-around">
             <Col span={4} className="footer-item">
-              <Link to="/home">
+              <Link to="/">
                 <HomeOutlined />
               </Link>
             </Col>

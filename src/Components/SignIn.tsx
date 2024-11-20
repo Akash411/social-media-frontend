@@ -19,10 +19,11 @@ const SignIn: React.FC = () => {
     email: "",
     password: "",
   });
-
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const handleLogin = async () => {
+    setLoading(true);
     if (formData?.email?.length <= 0 || formData?.password?.length <= 0) {
       setError("Both fields are required");
       return;
@@ -45,7 +46,7 @@ const SignIn: React.FC = () => {
           localStorage.setItem("userId", data?.userId);
           message.success("login successfullly");
           setError("");
-          navigate("/home");
+          navigate("/");
           setFormData({ email: "", password: "" });
         }
       } else {
@@ -53,6 +54,9 @@ const SignIn: React.FC = () => {
       }
     } catch (error) {
       console.error("Error during login:", error);
+      message.error("please try again later");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -100,7 +104,7 @@ const SignIn: React.FC = () => {
               />
             </Form.Item>
             <Form.Item>
-              <Button type="primary" htmlType="submit" block>
+              <Button type="primary" htmlType="submit" block loading={loading}>
                 Sign In
               </Button>
             </Form.Item>
