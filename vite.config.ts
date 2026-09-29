@@ -8,7 +8,7 @@ export default defineConfig({
     "process.env": {
       API_URL:
         process.env.NODE_ENV === "production"
-          ? `https://social-media-backend-neon-rho.vercel.app`
+          ? `https://social-media-backend-pyu2.vercel.app`
           : "http://localhost:8001",
     },
   },
